@@ -2,7 +2,7 @@
 
 StudyHive is a web app where university students create and find study sessions (course, topic, location, date/time, capacity). Students register and log in, then create, edit and delete their own sessions.
 
-Live site: (paste your Render URL here)
+Live site: https://infr3120-fall26-project-9g4o.onrender.com
 
 Demo video: (paste your YouTube link here)
 
