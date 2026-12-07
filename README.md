@@ -1,30 +1,42 @@
-# StudyHive (INFR3120 Fall26 Project, Part 1: First Release)
+# StudyHive (INFR3120 Fall26 Project, Part 2: Final Release)
 
-StudyHive is a web app where university students create and find study sessions (course, topic, location, date/time, capacity). This is the first release.
+StudyHive is a web app where university students create and find study sessions (course, topic, location, date/time, capacity). Students register and log in, then create, edit and delete their own sessions.
 
-Live site: https://infr3120-fall26-project-3h55.onrender.com
+Live site: (paste your Render URL here)
 
-Demo video: (https://go.screenpal.com/watch/cOXr1tn4pXQ)
+Demo video: (paste your YouTube link here)
 
 GitHub repository: https://github.com/yusufabdurahman/INFR3120-Fall26-Project
 
 ## Features in this release
 
-Landing page with the site name and an original team logo (`public/images/logo.svg`)
+Register and Login pages, with accounts saved in MongoDB Atlas (passwords are hashed with bcrypt, never stored as plain text)
 
-Hero button "Create a Study Session" opens a form that saves to MongoDB Atlas
+Navigation bar shows only Login when logged out, and only Logout when logged in
 
-Table on the landing page listing all open study sessions
+Create, Edit and Delete study sessions, all protected so you must be logged in
+
+Only the user who created a session can edit or delete it
+
+Home page table of all study sessions that anyone can view
+
+Responsive design that works on phones
 
 ## Tech stack
 
-Node.js, Express (project made with express-generator, EJS view engine), MongoDB Atlas with Mongoose
+Node.js, Express (project made with express-generator, EJS view engine), MongoDB Atlas with Mongoose, express-session with connect-mongo for login sessions, bcryptjs for password hashing
 
 ## Run locally
 
 Step 1: Run `npm install`
 
-Step 2: Copy `.env.example` to `.env` and put in your Atlas connection string (never commit `.env`)
+Step 2: Create a file named `.env` in the project folder with these three lines (never commit `.env`)
+
+`MONGODB_URI=your Atlas connection string`
+
+`SESSION_SECRET=any long random text`
+
+`PORT=3000`
 
 Step 3: Run `npm start`, then open http://localhost:3000
 
@@ -36,50 +48,56 @@ Step 2: On Render choose New, then Web Service, and connect the repo
 
 Step 3: Set the build command to `npm install` and the start command to `npm start`
 
-Step 4: Add the environment variable `MONGODB_URI` in Render's Environment tab
+Step 4: In the Environment tab add `MONGODB_URI` and `SESSION_SECRET`
 
-Step 5: In Atlas under Network Access, allow access from Render (0.0.0.0/0 is fine for a course project)
+Step 5: In Atlas under Network Access, allow access from anywhere (0.0.0.0/0)
+
+## How login works
+
+Register: the form posts to `/register`, the password is hashed with bcrypt and the new user is saved in the `users` collection.
+
+Login: the form posts to `/login`, bcrypt compares the typed password with the saved hash, and if it matches the user id is stored in a session.
+
+Sessions: express-session gives the browser a cookie, and connect-mongo stores the session data in MongoDB so users stay logged in.
+
+Protection: the `requireLogin` middleware in `middleware/auth.js` sits in front of every create, edit and delete route and sends visitors who are not logged in to `/login`.
 
 ## Project structure
 
-`app.js` is the Express setup, MongoDB connection and routes
+`app.js` is the Express setup, MongoDB connection, sessions and routes
 
 `bin/www` starts the server (from express-generator)
 
+`models/user.js` is the Mongoose schema for a user
+
 `models/session.js` is the Mongoose schema for a study session
 
-`routes/index.js` is the landing page that lists sessions
+`middleware/auth.js` is the requireLogin check
 
-`routes/sessions.js` is the create form and save
+`routes/index.js` is the home page that lists sessions
 
-`views/` holds the EJS templates (`partials/` holds the header and footer)
+`routes/auth.js` is register, login and logout
+
+`routes/sessions.js` is create, edit and delete
+
+`views/` holds the EJS templates (`partials/` holds the header with the navigation bar and the footer)
 
 `public/` holds the CSS and logo
 
 ## Code sources and citations
 
-`bin/www`, the middleware setup in `app.js`, and `views/error.ejs` are from the express-generator template (Express team, https://expressjs.com/en/starter/generator.html), which is allowed as it is the required project starter.
+`bin/www`, the middleware setup in `app.js`, and `views/error.ejs` are from the express-generator template (Express team, https://expressjs.com/en/starter/generator.html), which is the required project starter.
+
+Libraries used through npm, each used as documented by its authors: express (https://expressjs.com), mongoose (https://mongoosejs.com), ejs (https://ejs.co), express-session (https://github.com/expressjs/session), connect-mongo (https://github.com/jdesboeufs/connect-mongo), bcryptjs (https://github.com/dcodeIO/bcrypt.js), dotenv (https://github.com/motdotla/dotenv).
+
+Fonts Inter and Poppins are loaded from Google Fonts (https://fonts.google.com).
 
 Express, EJS and Mongoose patterns follow the course lectures.
 
 The logo is original artwork made by our team. No external images or logos were used.
 
-No other external code was used. (Add any extra sources here, with author and link.)
+Claude (an AI assistant made by Anthropic) was used to help write and comment parts of the code. Our team reviewed the code and can explain how it works.
 
 ## Team contributions
 
-Isaiah Olokude (Backend and deployment)
-
-- Created the express-generator project, `app.js` and `bin/www`
-- Set up MongoDB Atlas, `.env`/`.env.example` and `.gitignore`
-- Wrote the Mongoose model `models/session.js`
-- Built the create route `routes/sessions.js` and the form `views/create.ejs`
-- Deployed the site on Render
-
-Yusuf Abdurahman (Frontend and docs), GitHub: yusufabdurahman
-
-- Built the landing page `views/index.ejs` with the sessions table
-- Wrote `routes/index.js`, which loads and shows open sessions
-- Made the header and footer partials
-- Styled the site with `style.css`
-- Drew `logo.svg`
+See `INFR3120_Part1_Project_Idea_and_Contributions.docx` in this repository.

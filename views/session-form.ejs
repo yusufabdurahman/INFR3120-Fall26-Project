@@ -1,14 +1,15 @@
 <%- include('partials/header') %>
 
-<section class="form-page">
-  <h1>Create a Study Session</h1>
+<!-- One form used for BOTH creating and editing a session.
+     The route passes in heading, formAction, submitLabel and the current values (form). -->
+<section class="card form-page">
+  <h1><%= heading %></h1>
 
   <% if (error) { %>
     <p class="alert"><%= error %></p>
   <% } %>
 
-  <!-- The form POSTs to /sessions, handled in routes/sessions.js -->
-  <form action="/sessions" method="POST">
+  <form action="<%= formAction %>" method="POST">
     <label>Session title
       <input type="text" name="title" required value="<%= form.title || '' %>">
     </label>
@@ -21,7 +22,7 @@
       <input type="text" name="topic" value="<%= form.topic || '' %>">
     </label>
 
-    <label>Your name (host)
+    <label>Host name
       <input type="text" name="host" required value="<%= form.host || '' %>">
     </label>
 
@@ -41,12 +42,24 @@
       </label>
     </div>
 
+    <% if (showStatus) { %>
+      <label>Status
+        <select name="status">
+          <% ['Open', 'Full', 'Completed'].forEach(function (opt) { %>
+            <option value="<%= opt %>" <%= form.status === opt ? 'selected' : '' %>><%= opt %></option>
+          <% }); %>
+        </select>
+      </label>
+    <% } %>
+
     <label>Description
       <textarea name="description" rows="4"><%= form.description || '' %></textarea>
     </label>
 
-    <button type="submit" class="btn">Create Session</button>
-    <a href="/" class="btn btn-secondary">Cancel</a>
+    <div class="form-buttons">
+      <button type="submit" class="btn"><%= submitLabel %></button>
+      <a href="/" class="btn btn-secondary">Cancel</a>
+    </div>
   </form>
 </section>
 

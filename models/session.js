@@ -13,7 +13,9 @@ var sessionSchema = new mongoose.Schema(
     startTime:    { type: String, required: true },               // "14:30"
     maxStudents:  { type: Number, default: 6, min: 2, max: 50 },  // capacity
     description:  { type: String, trim: true },
-    status:       { type: String, enum: ['Open', 'Full', 'Completed'], default: 'Open' }
+    status:       { type: String, enum: ['Open', 'Full', 'Completed'], default: 'Open' },
+    // The user who created the session. Only this user can edit or delete it.
+    owner:        { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
   },
   { timestamps: true } // adds createdAt and updatedAt automatically
 );

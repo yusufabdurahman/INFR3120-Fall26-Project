@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="card auth-page">
+  <h1>Welcome back</h1>
+  <p class="subtitle">Log in to create and manage your study sessions.</p>
+
+  <% if (error) { %>
+    <p class="alert"><%= error %></p>
+  <% } %>
+
+  <!-- Posts to /login, handled in routes/auth.js -->
+  <form action="/login" method="POST">
+    <label>Email
+      <input type="email" name="email" required autofocus value="<%= form.email || '' %>">
+    </label>
+
+    <label>Password
+      <input type="password" name="password" required>
+    </label>
+
+    <button type="submit" class="btn btn-full">Login</button>
+  </form>
+
+  <p class="switch">New to StudyHive? <a href="/register">Create an account</a></p>
+</section>
+
+<%- include('partials/footer') %>

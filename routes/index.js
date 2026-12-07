@@ -1,13 +1,13 @@
-// Landing page route: shows the hero button and the table of study sessions.
+// Landing page route: shows the hero section and the table of study sessions.
 var express = require('express');
 var router = express.Router();
 var Session = require('../models/session');
 
-/* GET home page. */
+/* GET home page. Anyone can view the table, even when logged out. */
 router.get('/', async function (req, res, next) {
   try {
-    // Show sessions that are still Open, soonest first. This is the "display" requirement.
-    var sessions = await Session.find({ status: 'Open' }).sort({ date: 1, startTime: 1 });
+    // All sessions, soonest first. This is the "display" requirement.
+    var sessions = await Session.find({}).sort({ date: 1, startTime: 1 });
     res.render('index', { title: 'StudyHive', sessions: sessions, dbError: null });
   } catch (err) {
     // If the database is unreachable, still render the page with a warning

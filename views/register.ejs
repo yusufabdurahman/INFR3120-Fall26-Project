@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<section class="card auth-page">
+  <h1>Create your account</h1>
+  <p class="subtitle">Join StudyHive to host and manage study sessions.</p>
+
+  <% if (error) { %>
+    <p class="alert"><%= error %></p>
+  <% } %>
+
+  <!-- Posts to /register, handled in routes/auth.js -->
+  <form action="/register" method="POST">
+    <label>Full name
+      <input type="text" name="name" required autofocus value="<%= form.name || '' %>">
+    </label>
+
+    <label>Email
+      <input type="email" name="email" required value="<%= form.email || '' %>">
+    </label>
+
+    <label>Password (at least 8 characters)
+      <input type="password" name="password" minlength="8" required>
+    </label>
+
+    <label>Confirm password
+      <input type="password" name="confirm" minlength="8" required>
+    </label>
+
+    <button type="submit" class="btn btn-full">Register</button>
+  </form>
+
+  <p class="switch">Already have an account? <a href="/login">Login</a></p>
+</section>
+
+<%- include('partials/footer') %>
