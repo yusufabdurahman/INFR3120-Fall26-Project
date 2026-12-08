@@ -15,9 +15,29 @@ var sessionSchema = new mongoose.Schema(
     description:  { type: String, trim: true },
     status:       { type: String, enum: ['Open', 'Full', 'Completed'], default: 'Open' },
     // The user who created the session. Only this user can edit or delete it.
-    owner:        { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+    owner:        { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    // The users who joined. Each one takes a seat (the host does not).
+    attendees:    [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }]
   },
   { timestamps: true } // adds createdAt and updatedAt automatically
 );
+
+// How many seats are still free (never below 0)
+sessionSchema.methods.spotsLeft = function () {
+  return Math.max(0, this.maxStudents - this.attendees.length);
+};
+
+// The status to show on the page. An Open session turns Full when every seat is
+// taken, and goes back to Open when someone leaves. Full or Completed chosen by
+// the host on the edit form always stays.
+sessionSchema.methods.displayStatus = function () {
+  if (this.status === 'Open' && this.spotsLeft() === 0) return 'Full';
+  return this.status;
+};
+
+// Has this user joined the session?
+sessionSchema.methods.hasJoined = function (userId) {
+  return this.attendees.some(function (id) { return id.toString() === userId; });
+};
 
 module.exports = mongoose.model('Session', sessionSchema);

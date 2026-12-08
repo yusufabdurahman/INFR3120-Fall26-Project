@@ -46,6 +46,9 @@
             <%
               /* Show Edit/Delete only to the user who created this session */
               var mine = currentUser && s.owner && s.owner.toString() === currentUser.id;
+              var joined = currentUser && s.hasJoined(currentUser.id);
+              var status = s.displayStatus(); /* Open, Full or Completed */
+              var spots = s.spotsLeft();
             %>
             <tr>
               <td><%= s.title %></td>
@@ -55,14 +58,27 @@
               <td><%= s.date.toISOString().slice(0, 10) %></td>
               <td><%= s.startTime %></td>
               <td><%= s.location %></td>
-              <td><%= s.maxStudents %></td>
-              <td><span class="badge badge-<%= s.status.toLowerCase() %>"><%= s.status %></span></td>
+              <td>
+                <%= s.attendees.length %> / <%= s.maxStudents %>
+                <% if (status === 'Open') { %>
+                  <span class="spots"><%= spots %> <%= spots === 1 ? 'spot' : 'spots' %> left</span>
+                <% } %>
+              </td>
+              <td><span class="badge badge-<%= status.toLowerCase() %>"><%= status %></span></td>
               <% if (currentUser) { %>
                 <td class="actions">
                   <% if (mine) { %>
                     <a class="btn btn-small" href="/sessions/<%= s._id %>/edit">Edit</a>
                     <form action="/sessions/<%= s._id %>/delete" method="POST" onsubmit="return confirm('Delete this session?');">
                       <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                    </form>
+                  <% } else if (joined && status !== 'Completed') { %>
+                    <form action="/sessions/<%= s._id %>/leave" method="POST">
+                      <button type="submit" class="btn btn-small btn-secondary">Leave</button>
+                    </form>
+                  <% } else if (status === 'Open') { %>
+                    <form action="/sessions/<%= s._id %>/join" method="POST">
+                      <button type="submit" class="btn btn-small btn-join">Join</button>
                     </form>
                   <% } else { %>
                     -

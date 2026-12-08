@@ -43,7 +43,7 @@
     </div>
 
     <% if (showStatus) { %>
-      <label>Status
+      <label>Status (an Open session shows as Full when every seat is taken)
         <select name="status">
           <% ['Open', 'Full', 'Completed'].forEach(function (opt) { %>
             <option value="<%= opt %>" <%= form.status === opt ? 'selected' : '' %>><%= opt %></option>

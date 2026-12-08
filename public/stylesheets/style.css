@@ -83,6 +83,8 @@ main { max-width: 1150px; margin: 0 auto; padding: 28px 24px; min-height: 70vh; 
 .btn-secondary { background: #8a8da3; }
 .btn-full { width: 100%; margin-top: 6px; }
 .btn-small { padding: 5px 12px; font-size: 0.85rem; }
+.btn-join { background: var(--honey); color: var(--ink); }
+.btn-join:hover { background: var(--honey-dark); }
 .btn-danger { background: var(--danger); }
 .btn-danger:hover { background: #a31f1f; }
 
@@ -96,8 +98,9 @@ tbody tr:hover td { background: #fff3cf; }
 .badge { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #c9f2c7; }
 .badge-full { background: #ffe2b8; }
 .badge-completed { background: #dcdce6; }
-.actions { display: flex; gap: 8px; align-items: center; }
-.actions form { margin: 0; }
+.spots { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+.actions .btn { margin-right: 6px; }
+.actions form { display: inline-block; margin: 0; }
 .empty { font-style: italic; }
 
 /* ---------- Cards, forms and messages ---------- */
