@@ -6,6 +6,8 @@ Live site: https://infr3120-fall26-project-9g4o.onrender.com
 
 Yusuf abdurahman video: https://youtu.be/g4k1O3ol2ZA
 
+Isaiah Olokude video + live demo: https://docs.google.com/videos/u/0/d/1sY7xlA7b17RULpjl5HIdjhKSiqVsG7L7jCbOrbMPOLU/play?usp=chrome_extension_sharing
+
 GitHub repository: https://github.com/yusufabdurahman/INFR3120-Fall26-Project
 
 ## Features in this release
